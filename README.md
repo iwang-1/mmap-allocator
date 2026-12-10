@@ -1,0 +1,15 @@
+# mmap-allocator
+
+A `malloc`/`free` written from scratch on top of `mmap`, in C.
+
+- The heap is one anonymous `mmap` region at a fixed address, carved into blocks with a header and a footer.
+- Free and used blocks sit on two doubly linked lists. Allocation takes the first free block that fits and splits off the remainder.
+- Freeing merges a block with free neighbours above and below, using the footer to find the one below, so adjacent frees collapse back into one block.
+- `el_append_pages_to_heap` extends the region by whole pages; allocation does not grow the heap by itself.
+- `el_print_heap_blocks` and `el_print_stats` dump the block layout.
+
+```bash
+make test
+```
+
+`test_malloc.c` allocates three blocks, writes to them, frees them in a different order and checks that they merge into one block, then checks that a too-large request fails until pages are appended. It passes on Linux. It is written for Linux: the fixed `mmap` addresses and page-by-page growth assume 4 KB-aligned mappings, which macOS on Apple silicon does not give.

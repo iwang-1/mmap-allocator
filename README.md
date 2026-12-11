@@ -1,5 +1,8 @@
 # mmap-allocator
 
+[![CI](https://github.com/iwang-1/mmap-allocator/actions/workflows/ci.yml/badge.svg)](https://github.com/iwang-1/mmap-allocator/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 A `malloc`/`free` written from scratch on top of `mmap`, in C.
 
 - The heap is one anonymous `mmap` region at a fixed address, carved into blocks with a header and a footer.

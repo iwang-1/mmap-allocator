@@ -6,9 +6,10 @@
 A `malloc`/`free` written from scratch on top of `mmap`, in C.
 
 - The heap is one anonymous `mmap` region at a fixed address, carved into blocks with a header and a footer.
-- Free and used blocks sit on two doubly linked lists. Allocation takes the first free block that fits and splits off the remainder.
+- Free and used blocks sit on two doubly linked lists. Allocation takes the first free block that fits and splits off the remainder. If that block is larger than the request by no more than the header and footer size, it cannot be split: `el_malloc` returns `NULL` and the block stays on the used list.
 - Freeing merges a block with free neighbours above and below, using the footer to find the one below, so adjacent frees collapse back into one block.
 - `el_append_pages_to_heap` extends the region by whole pages; allocation does not grow the heap by itself.
+- `el_init` sets up the heap and `el_cleanup` unmaps it.
 - `el_print_heap_blocks` and `el_print_stats` dump the block layout.
 
 ```bash
